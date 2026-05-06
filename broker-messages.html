@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Broker Messages</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<script>
+
+    let user =
+        JSON.parse(localStorage.getItem("loggedInUser"));
+
+    if (!user || user.role !== "broker") {
+
+        alert("Access Denied");
+
+        window.location.href = "login.html";
+    }
+
+</script>
+
+<header>
+    <h1>📩 Client Inquiries</h1>
+
+    <nav>
+        <a href="listings.html">Listings</a>
+        <a href="about.html">About</a>
+
+        <button onclick="logout()">Logout</button>
+    </nav>
+</header>
+
+<section class="messages-container">
+
+    <div id="messages"></div>
+
+</section>
+
+<script src="js/script.js"></script>
+
+<script>
+
+    let contacts =
+        JSON.parse(localStorage.getItem("contacts"))
+        || [];
+
+    let output = "";
+
+    if (contacts.length === 0) {
+
+        output = "<p>No inquiries yet.</p>";
+    }
+
+    contacts.forEach(c => {
+
+        output += `
+
+            <div class="message-card">
+
+                <h3>${c.name}</h3>
+
+                <p><b>Email:</b> ${c.email}</p>
+
+                <p>${c.message}</p>
+
+                <small>${c.date}</small>
+
+            </div>
+        `;
+    });
+
+    document.getElementById("messages")
+        .innerHTML = output;
+
+</script>
+
+</body>
+</html>

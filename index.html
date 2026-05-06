@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Home Rental</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ✅ Protect Page -->
+<script src="js/script.js"></script>
+<script>
+    checkAuth(); // redirect if not logged in
+</script>
+
+<header>
+    <h1>Home Rental Website</h1>
+
+    <nav>
+        <a href="home.html">Home</a>
+        <a href="listings.html">Listings</a>
+        <a href="contact.html">Contact</a>
+        <a href="about.html">About</a>
+
+        <!-- 👇 Dynamic user section -->
+        <span id="userInfo"></span>
+        <button onclick="logout()">Logout</button>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Find Your Perfect Home</h2>
+
+    <input type="text" placeholder="Search location..." id="searchBox">
+    <button onclick="searchHomes()">Search</button>
+</section>
+
+<!-- Optional Featured Properties -->
+<section>
+    <h2 style="text-align:center;">Featured Homes</h2>
+    <div id="propertyList"></div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+    <p>© 2026 Home Rental. All rights reserved.</p>
+</footer>
+
+<script>
+    // ✅ Show logged-in user
+    let user = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (user) {
+        document.getElementById("userInfo").innerHTML = 
+            `Welcome, ${user.name} (${user.role})`;
+    }
+
+    // ✅ Search function
+    function searchHomes() {
+        let value = document.getElementById("searchBox").value.toLowerCase();
+
+        let filtered = properties.filter(p =>
+            p.location.toLowerCase().includes(value)
+        );
+
+        displayProperties(filtered);
+    }
+
+    // Show all properties initially
+    displayProperties(properties);
+</script>
+
+</body>
+</html>

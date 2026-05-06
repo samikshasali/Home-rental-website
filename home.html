@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Home Rental</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ✅ Protect page -->
+<script src="js/script.js"></script>
+<script>
+    checkAuth();
+</script>
+
+<header>
+    <h1>Home Rental Website</h1>
+
+    <nav>
+        <a href="home.html">Home</a>
+        <a href="listings.html">Listings</a>
+        <a href="contact.html">Contact</a>
+        <a href="about.html">About</a>
+
+        <span id="userInfo"></span>
+        <button onclick="logout()">Logout</button>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Find Your Perfect Home</h2>
+
+    <input type="text" id="searchBox" placeholder="Search location...">
+    <button onclick="searchHomes()">Search</button>
+</section>
+
+<section style="text-align:center;">
+    <h2>Featured Homes</h2>
+    <div id="propertyList"></div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+    <p>© 2026 Home Rental. All rights reserved.</p>
+</footer>
+
+<script>
+    // Show logged-in user
+    let user = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (user) {
+        document.getElementById("userInfo").innerHTML =
+            `Welcome, ${user.name}`;
+    }
+
+    // Search function
+    function searchHomes() {
+        let value = document.getElementById("searchBox").value.toLowerCase();
+
+        let filtered = properties.filter(p =>
+            p.location.toLowerCase().includes(value)
+        );
+
+        displayProperties(filtered);
+    }
+
+    // Load properties
+    displayProperties(properties);
+</script>
+
+</body>
+</html>

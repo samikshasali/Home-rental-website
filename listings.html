@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Listings</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Auth -->
+<script src="js/script.js"></script>
+<script>
+    checkAuth();
+</script>
+
+<!-- ===== HEADER ===== -->
+<header>
+    <h1>🏡 Home Rental</h1>
+
+    <nav>
+        <a href="home.html">Home</a>
+        <a href="listings.html">Listings</a>
+        <a href="contact.html">Contact</a>
+        <a href="about.html">About</a>
+        <a href="broker-messages.html">Messages</a>
+
+        <span id="userInfo"></span>
+        <button onclick="logout()">Logout</button>
+    </nav>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="listings-hero">
+    <h2>Find Your Dream Home 🏡</h2>
+    <p>Browse through our premium listings</p>
+
+    <input type="text" id="filter" placeholder="Search by location...">
+</section>
+
+<!-- ===== FEATURES BAR ===== -->
+<section class="features-bar">
+    <div>🔍 Smart Search</div>
+    <div>🏠 Verified Listings</div>
+    <div>⚡ Instant Contact</div>
+</section>
+
+<!-- ===== ADD PROPERTY (ADVANCED FEATURE) ===== -->
+<section class="add-property">
+    <h3>Add Property</h3>
+
+    <form onsubmit="addProperty(event)">
+        <input type="text" id="pname" placeholder="Property Name" required>
+        <input type="text" id="plocation" placeholder="Location" required>
+        <input type="number" id="pprice" placeholder="Price" required>
+        <input type="text" id="pimage" placeholder="Image path (images/home1.jpg)" required>
+
+        <button type="submit">Add Property</button>
+    </form>
+</section>
+
+<!-- ===== FEATURED TITLE ===== -->
+<section class="section-title">
+    <h2>✨ Featured Properties</h2>
+    <p>Hand-picked homes just for you</p>
+</section>
+
+<!-- ===== PROPERTY GRID ===== -->
+<section class="listing-container">
+    <div id="propertyList"></div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta">
+    <h2>Ready to find your dream home?</h2>
+    <button onclick="window.location.href='contact.html'">Contact Us</button>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+    <p>© 2026 Home Rental. All rights reserved.</p>
+</footer>
+
+<!-- ===== SCRIPT ===== -->
+<script>
+    showUser();
+    displayProperties(properties);
+</script>
+
+</body>
+</html>
